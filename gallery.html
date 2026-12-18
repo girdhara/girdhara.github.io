@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ગિરધારા ફાર્મ & ડેરીની ફોટો ગેલેરી. ડાકાણા, તળાજા, ભાવનગર."><title>Gallery | Girdhara Farm & Dairy</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">G</span><span>Girdhara Dairy & Farm<small>FARM & DAIRY</small></span></a><nav class="nav"><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">અમારી કહાની</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav></header>
+<main><section class="page-hero"><span class="eyebrow">OUR FARM LIFE</span><h1>ફોટો ગેલેરી</h1><p>ગિરધારા ફાર્મ & ડેરીના ફોટા અને યાદગાર ક્ષણો.</p></section><section class="page-wrap"><div id="gallery-page" class="gallery-grid"><p>ફોટા લોડ થઈ રહ્યા છે...</p></div></section></main><footer class="footer">Girdhara Farm & Dairy · ડાકાણા, તળાજા, ભાવનગર, ગુજરાત</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { firebaseConfig } from "./firebase.js";
+const db=getFirestore(initializeApp(firebaseConfig));
+const el=document.getElementById("gallery-page");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{
+ const snap=await getDocs(collection(db,"gallery"));
+ const items=snap.docs.map(d=>d.data()).filter(d=>d.imageUrl);
+ el.innerHTML=items.length?items.map(d=>`<figure><img loading="lazy" src="${safe(d.imageUrl)}" alt="${safe(d.caption||"Girdhara Farm gallery")}"><figcaption>${safe(d.caption||"ગિરધારા ફાર્મ & ડેરી")}</figcaption></figure>`).join(""):'<p class="empty">હજુ ગેલેરીમાં ફોટા ઉમેરાયા નથી.</p>';
+}catch(e){console.error(e);el.innerHTML='<p class="empty">ગેલેરી લોડ થઈ શકી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.</p>';}
+</script></body></html>

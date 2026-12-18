@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174b36">
+<title>Admin Panel | Girdhara Farm & Dairy</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#174b36;--cream:#faf8ef;--gold:#d5a34f;--ink:#20352b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans Gujarati",sans-serif;line-height:1.6}
+header{background:var(--g);color:white;padding:18px 4%}header a{color:#f3d28f}.wrap{width:min(1000px,92%);margin:28px auto}
+.panel{background:white;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 7px 25px #173e2a12}
+h1,h2{color:var(--g);margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:600;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #ccd5cc;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:85px;resize:vertical}.btn{border:0;background:var(--g);color:white;padding:12px 20px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}.btn.gold{background:var(--gold);color:#20352b}.btn.danger{background:#a33434}.btn:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}.hint{font-size:13px;color:#647268}.status{padding:12px;border-radius:9px;background:#edf2e9;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.item{border:1px solid #e1e7df;border-radius:12px;overflow:hidden}.item img{width:100%;height:145px;object-fit:cover;display:block}.item div{padding:10px}.item strong{display:block}.item button{margin:8px 0 0}
+@media(max-width:650px){.grid,.items{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><strong>ગિરધારા ફાર્મ & ડેરી — Admin Panel</strong> <span style="float:right"><a href="index.html">વેબસાઇટ જુઓ</a></span></header>
+<main class="wrap">
+<section id="loginPanel" class="panel">
+<h1>Admin Login</h1><p>માત્ર અધિકૃત એડમિન જ લોગિન કરી શકે છે.</p>
+<form id="loginForm">
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required value="hareshdabhi402@gmail.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Login</button>
+</form><div id="loginStatus" class="status" role="status">Firebase Authentication દ્વારા લોગિન કરો.</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>Admin Dashboard</h1><div id="signedIn" class="hint"></div></div><button id="logoutBtn" class="btn danger">Logout</button></div><div id="status" class="status" role="status">તમે લોગિન છો.</div></div>
+<div class="panel"><h2>નવી પ્રોડક્ટ ઉમેરો</h2>
+<form id="productForm">
+<div class="grid"><div><label for="productTitle">પ્રોડક્ટનું નામ *</label><input id="productTitle" required maxlength="100"></div><div><label for="productPrice">કિંમત (વૈકલ્પિક)</label><input id="productPrice" maxlength="40" placeholder="ઉદા. ₹250"></div></div>
+<label for="productDescription">વિગત</label><textarea id="productDescription" maxlength="500"></textarea>
+<label for="productImageUrl">પ્રોડક્ટ ફોટાનો GitHub URL *</label><input id="productImageUrl" type="url" required placeholder="https://raw.githubusercontent.com/...">
+<p class="hint">પહેલા ફોટો GitHub ના assets/products ફોલ્ડરમાં અપલોડ કરો અને તેનો Raw URL અહીં પેસ્ટ કરો.</p>
+<button class="btn gold" type="submit">પ્રોડક્ટ સેવ કરો</button>
+</form></div>
+<div class="panel"><h2>ગેલેરીમાં ફોટો ઉમેરો</h2>
+<form id="galleryForm">
+<label for="galleryCaption">ફોટાનું નામ / કેપ્શન</label><input id="galleryCaption" maxlength="120" placeholder="ઉદા. ગિરધારા ફાર્મ">
+<label for="galleryImageUrl">ફોટાનો GitHub URL *</label><input id="galleryImageUrl" type="url" required placeholder="https://raw.githubusercontent.com/...">
+<p class="hint">ફોટો GitHub ના assets/gallery ફોલ્ડરમાં અપલોડ કરીને તેનો Raw URL પેસ્ટ કરો.</p>
+<button class="btn gold" type="submit">ફોટો સેવ કરો</button>
+</form></div>
+<div class="panel"><h2>પ્રોડક્ટ મેનેજમેન્ટ</h2><div id="adminProducts" class="items"><p class="hint">લોડ થઈ રહ્યું છે...</p></div></div>
+<div class="panel"><h2>ગેલેરી મેનેજમેન્ટ</h2><div id="adminGallery" class="items"><p class="hint">લોડ થઈ રહ્યું છે...</p></div></div>
+</section>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBKLTqxmtfnCFfLe-Ck1zdQObMPrfgWCQQ",
+  authDomain: "girdhra-farm-dairy.firebaseapp.com",
+  projectId: "girdhra-farm-dairy",
+  storageBucket: "girdhra-farm-dairy.firebasestorage.app",
+  messagingSenderId: "790112156842",
+  appId: "1:790112156842:web:4031c7de4bdeb7716024d3",
+  measurementId: "G-M1YCXSK21G"
+};
+const ADMIN_EMAIL = "hareshdabhi402@gmail.com";
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const showStatus = (message, error=false) => { $("status").textContent=message; $("status").style.background=error?"#fbeaea":"#edf2e9"; };
+const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let busy=false;
+function setBusy(value){busy=value;document.querySelectorAll("form button").forEach(b=>b.disabled=value);}
+function validImageUrl(value){
+  try {
+    const u=new URL(value);
+    return u.protocol==="https:" && (u.hostname==="raw.githubusercontent.com" || u.hostname==="github.com" || u.hostname.endsWith(".github.io"));
+  } catch { return false; }
+}
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("loginStatus").textContent="લોગિન થઈ રહ્યું છે...";
+  try{
+    const cred=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+    if(cred.user.email?.toLowerCase()!==ADMIN_EMAIL){await signOut(auth);throw new Error("આ Email ને Admin પરવાનગી નથી.");}
+    $("loginStatus").textContent="લોગિન સફળ.";
+  }catch(err){$("loginStatus").textContent="લોગિન નિષ્ફળ: "+(err.code==="auth/invalid-credential"?"Email અથવા Password ખોટો છે.":err.message);}
+});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{
+  const allowed=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL;
+  $("loginPanel").classList.toggle("hidden",allowed);$("dashboard").classList.toggle("hidden",!allowed);
+  if(user&&!allowed){await signOut(auth);$("loginStatus").textContent="આ એકાઉન્ટને Admin પરવાનગી નથી.";return;}
+  if(allowed){$("signedIn").textContent="લોગિન: "+user.email;await refreshLists();}
+});
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;
+  const imageUrl=$("productImageUrl").value.trim();
+  if(!validImageUrl(imageUrl)){showStatus("યોગ્ય HTTPS GitHub Raw image URL દાખલ કરો.",true);return;}
+  setBusy(true);
+  try{
+    await addDoc(collection(db,"products"),{title:$("productTitle").value.trim(),price:$("productPrice").value.trim(),description:$("productDescription").value.trim(),imageUrl,createdAt:serverTimestamp()});
+    $("productForm").reset();showStatus("પ્રોડક્ટ સફળતાપૂર્વક સેવ થઈ.");await refreshLists();
+  }catch(err){showStatus("પ્રોડક્ટ સેવ થઈ શકી નથી: "+err.message,true);}
+  finally{setBusy(false);}
+});
+$("galleryForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;
+  const imageUrl=$("galleryImageUrl").value.trim();
+  if(!validImageUrl(imageUrl)){showStatus("યોગ્ય HTTPS GitHub Raw image URL દાખલ કરો.",true);return;}
+  setBusy(true);
+  try{
+    await addDoc(collection(db,"gallery"),{caption:$("galleryCaption").value.trim(),imageUrl,createdAt:serverTimestamp()});
+    $("galleryForm").reset();showStatus("ફોટો ગેલેરીમાં ઉમેરાયો.");await refreshLists();
+  }catch(err){showStatus("ફોટો સેવ થઈ શક્યો નથી: "+err.message,true);}
+  finally{setBusy(false);}
+});
+async function removeItem(name,item){
+  if(!confirm("આ આઇટમ કાયમ માટે ડિલીટ કરવી છે?"))return;
+  try{await deleteDoc(doc(db,name,item.id));showStatus("આઇટમ ડિલીટ થઈ.");await refreshLists();}
+  catch(err){showStatus("ડિલીટ થઈ શક્યું નથી: "+err.message,true);}
+}
+async function renderList(name,target){
+  const el=$(target);
+  try{
+    const snap=await getDocs(query(collection(db,name),orderBy("createdAt","desc")));
+    if(snap.empty){el.innerHTML='<p class="hint">હજુ કોઈ આઇટમ નથી.</p>';return;}
+    el.innerHTML=snap.docs.map(s=>{
+      const d=s.data(),title=d.title||d.caption||"ફોટો";
+      return `<article class="item"><img src="${safe(d.imageUrl)}" alt=""><div><strong>${safe(title)}</strong><small>${safe(d.price||d.description||"")}</small><br><button class="btn danger" data-delete="${safe(s.id)}">ડિલીટ</button></div></article>`;
+    }).join("");
+    el.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",()=>{
+      const found=snap.docs.find(s=>s.id===btn.dataset.delete);
+      if(found)removeItem(name,{id:found.id});
+    }));
+  }catch(err){el.innerHTML='<p class="hint">લિસ્ટ લોડ ન થયું: '+safe(err.message)+'</p>';}
+}
+async function refreshLists(){await Promise.all([renderList("products","adminProducts"),renderList("gallery","adminGallery")]);}
+</script>
+</body>
+</html>

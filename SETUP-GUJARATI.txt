@@ -1,0 +1,46 @@
+GIRDHARA FARM & DAIRY — UPDATE NOTES (Gujarati)
+
+Website:
+https://girdhara.github.io/girdhara-dairy-and-farm-/
+
+આ Repository માં ઉમેરેલી/સુધારેલી સુવિધાઓ:
+- firebase.js: Firebase web configuration એક જ ફાઇલમાં.
+- script.js: Products listing, product detail, browser cart અને WhatsApp order.
+- gallery.html: Firestore gallery collection માંથી ફોટા બતાવે છે.
+- contact.html: ફોન, WhatsApp, Maps, Facebook અને Instagram સંપર્ક.
+- products.html: Firebase Products અને cart સાથે જોડાયેલું.
+- robots.txt અને sitemap.xml: Search engine માટે.
+- firestore.rules: જાહેર read અને ફક્ત verified admin email ને products/gallery write.
+
+પ્રકાશિત કરતાં પહેલાં જરૂરી પગલાં:
+1. Firebase Console ખોલો: https://console.firebase.google.com/
+2. Project પસંદ કરો: girdhra-farm-dairy
+3. Authentication > Sign-in method માં Email/Password સક્રિય કરો.
+4. Authentication > Users માં hareshdabhi402@gmail.com વપરાશકર્તા બનાવો/ખાતરી કરો અને email verified હોવું જોઈએ.
+5. Firestore Database > Rules ખોલો. Repository માંથી firestore.rules ની આખી સામગ્રી Copy કરીને Rules editor માં Paste કરો અને Publish દબાવો.
+6. GitHub Pages Settings માં main branch અને /(root) પસંદ છે તેની ખાતરી કરો.
+7. Deploy થયા પછી નીચેના પેજ ફોનમાં ખોલીને ચકાસો:
+   - /index.html
+   - /products.html
+   - /product-details.html?id=TEST
+   - /cart.html
+   - /gallery.html
+   - /contact.html
+   - /admin.html
+
+Admin:
+https://girdhara.github.io/girdhara-dairy-and-farm-/admin.html
+
+Admin Panel માં products અને gallery માટે HTTPS image URL વાપરો.
+Image upload સીધું Firebase Storage માં થતું નથી; હાલ GitHub પર મૂકેલા ફોટાનો Raw URL દાખલ કરવાનો છે.
+Product fields: title, price, description, imageUrl, createdAt.
+Gallery fields: caption, imageUrl, createdAt.
+
+WhatsApp:
+દેશકોડ સાથે નંબર 918690510852 script.js માં સેટ છે.
+
+સુરક્ષા:
+- Firestore rules publish કરવી ફરજિયાત છે. માત્ર GitHub માં ફાઇલ મૂકવાથી Firebase Rules બદલાતી નથી.
+- Admin login password ક્યારેય GitHub માં ન મૂકવો.
+- Firebase Web API key વેબસાઇટમાં દેખાય તે સામાન્ય છે; સુરક્ષા Firebase Rules અને Authentication પર આધારિત છે.
+- આ સાઇટ WhatsApp order message મોકલે છે; online payment gateway સામેલ નથી.
