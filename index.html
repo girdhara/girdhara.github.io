@@ -32,8 +32,18 @@
         "@type": "WebSite",
         "@id": "https://girdhara.github.io/#website",
         "name": "Girdhara Natural",
-        "alternateName": ["Girdhara Natural – Farm & Dairy", "Girdhara"],
-        "url": "https://girdhara.github.io/"
+        "alternateName": [
+          "Girdhara Natural – Farm & Dairy",
+          "Girdhara"
+        ],
+        "url": "https://girdhara.github.io/",
+        "publisher": {
+          "@id": "https://girdhara.github.io/#organization"
+        },
+        "inLanguage": [
+          "gu",
+          "en"
+        ]
       },
       {
         "@type": "Organization",
@@ -44,17 +54,29 @@
         "logo": "https://girdhara.github.io/assets/girdhara-natural-logo.webp",
         "image": "https://girdhara.github.io/assets/girdhara-natural-logo.webp",
         "telephone": "+91-8690510852",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Dakana",
-          "addressRegion": "Gujarat",
-          "addressCountry": "IN"
-        },
         "sameAs": [
           "https://www.instagram.com/girdhara52/",
           "https://www.facebook.com/share/1FiNa6mr1c/",
           "https://youtube.com/@girdharagujarat"
         ]
+      },
+      {
+        "@type": "Farm",
+        "@id": "https://girdhara.github.io/#farm",
+        "name": "Girdhara Natural – Farm & Dairy",
+        "url": "https://girdhara.github.io/",
+        "description": "Natural farming, agriculture and dairy farm information from Dakana, Talaja, Gujarat, India.",
+        "telephone": "+91-8690510852",
+        "image": "https://girdhara.github.io/assets/girdhara-natural-logo.webp",
+        "parentOrganization": {
+          "@id": "https://girdhara.github.io/#organization"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dakana, Talaja",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        }
       }
     ]
   }
