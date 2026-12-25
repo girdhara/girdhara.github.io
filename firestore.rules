@@ -17,6 +17,16 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    match /pushSubscribers/{subscriberId} {
+      allow create: if request.resource.data.keys().hasAll(["token", "createdAt"])
+        && request.resource.data.keys().hasOnly(["token", "createdAt"])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() >= 100
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
     // All other collections are denied unless explicitly configured.
     match /{document=**} {
       allow read, write: if false;
