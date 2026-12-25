@@ -9,3 +9,6 @@ export const firebaseConfig = {
   appId: "1:790112156842:web:4031c7de4bdeb7716024d3",
   measurementId: "G-M1YCXSK21G"
 };
+
+// Public VAPID key for Firebase Cloud Messaging web push.
+export const VAPID_PUBLIC_KEY = "BKKMqiv9xeCSpsD3KiIex-Bev2uAdzElMRFkluvf7cQDPQwyJdy1cateo-Z3rY0d1BjLVBjCp8V7CNSoI_M5aYU";
