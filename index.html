@@ -177,24 +177,14 @@
 <footer><div class="wrap"><img src="/assets/girdhara-natural-logo.webp" alt="Girdhara Natural logo" width="64" height="64" style="display:block;object-fit:contain;margin:0 auto 12px;border-radius:8px">© <span id="year"></span> Girdhara Natural – Farm &amp; Dairy · કુદરત સાથે જોડાયેલું જીવન<br><a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="articles.html">ખેતી લેખો</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a> · <a class="admin-link" href="admin.html">Admin</a></div></footer>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  const firebaseConfig = {
-    apiKey: "AIzaSyBKLTqxmtfnCFfLe-Ck1zdQObMPrfgWCQQ",
-    authDomain: "girdhra-farm-dairy.firebaseapp.com",
-    projectId: "girdhra-farm-dairy",
-    storageBucket: "girdhra-farm-dairy.firebasestorage.app",
-    messagingSenderId: "790112156842",
-    appId: "1:790112156842:web:4031c7de4bdeb7716024d3",
-    measurementId: "G-M1YCXSK21G"
-  };
+  import { getFirestore, collection, getDocs, query, orderBy, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+  import { firebaseConfig, VAPID_PUBLIC_KEY } from "./firebase.js";
   document.getElementById("year").textContent = new Date().getFullYear();
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
   // Optional web push subscription. Permission is requested only after the visitor taps the button.
   import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js";
-  import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-  const VAPID_PUBLIC_KEY = "BKKMqiv9xeCSpsD3KiIex-Bev2uAdzElMRFkluvf7cQDPQwyJdy1cateo-Z3rY0d1BjLVBjCp8V7CNSoI_M5aYU";
   const pushButton = document.getElementById("enableNotifications");
   const pushStatus = document.getElementById("pushStatus");
   if (pushButton && "serviceWorker" in navigator && "Notification" in window) {
