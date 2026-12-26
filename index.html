@@ -128,11 +128,6 @@
   </a>
   <nav><a href="#about">અમારા વિશે</a><a href="#products">પ્રોડક્ટ્સ</a><a href="#gallery">ફોટો ગેલેરી</a><a href="articles.html">ખેતી લેખો</a><a href="#social">સોશિયલ મીડિયા</a><a href="#contact">સંપર્ક</a></nav>
 </div></header>
-<div class="wrap" id="pushNotice" style="padding:12px 0;text-align:center">
-  <button id="enableNotifications" class="btn" type="button">🔔 નવી અપડેટની સૂચના મેળવો</button>
-  <span id="pushStatus" class="muted" role="status" aria-live="polite">નવી પ્રોડક્ટ અને ખેતીના અપડેટ માટે સૂચનાઓ ચાલુ કરો.</span>
-</div>
-
 <main>
 <section class="hero" id="home"><div class="wrap">
   <div class="eyebrow">HEALTHY FARM • PURE MILK • BETTER TOMORROW</div>
@@ -177,52 +172,11 @@
 <footer><div class="wrap"><img src="/assets/girdhara-natural-logo.webp" alt="Girdhara Natural logo" width="64" height="64" style="display:block;object-fit:contain;margin:0 auto 12px;border-radius:8px">© <span id="year"></span> Girdhara Natural – Farm &amp; Dairy · કુદરત સાથે જોડાયેલું જીવન<br><a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="articles.html">ખેતી લેખો</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a> · <a class="admin-link" href="admin.html">Admin</a></div></footer>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getFirestore, collection, getDocs, query, orderBy, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
   import { firebaseConfig, VAPID_PUBLIC_KEY } from "./firebase.js";
   document.getElementById("year").textContent = new Date().getFullYear();
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-
-  // Optional web push subscription. Permission is requested only after the visitor taps the button.
-  import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js";
-  const pushButton = document.getElementById("enableNotifications");
-  const pushStatus = document.getElementById("pushStatus");
-  if (pushButton && "serviceWorker" in navigator && "Notification" in window) {
-    pushButton.addEventListener("click", async () => {
-      pushButton.disabled = true;
-      pushStatus.textContent = "સૂચનાઓ સેટ થઈ રહી છે...";
-      try {
-        if (!(await isSupported())) throw new Error("આ બ્રાઉઝરમાં Web Push સપોર્ટ ઉપલબ્ધ નથી.");
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") throw new Error("તમે Notification Allow કરી નથી.");
-        const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-        const messaging = getMessaging(app);
-        const token = await getToken(messaging, { vapidKey: VAPID_PUBLIC_KEY, serviceWorkerRegistration: registration });
-        if (!token) throw new Error("FCM token મળ્યો નથી. ફરી પ્રયાસ કરો.");
-        const saved = localStorage.getItem("girdharaPushToken");
-        if (saved !== token) {
-          await addDoc(collection(db, "pushSubscribers"), { token, createdAt: serverTimestamp() });
-          localStorage.setItem("girdharaPushToken", token);
-        }
-        pushStatus.textContent = "આભાર! આ બ્રાઉઝરમાં સૂચનાઓ ચાલુ થઈ ગઈ છે. 🌿";
-        pushButton.textContent = "✓ સૂચનાઓ ચાલુ છે";
-        onMessage(messaging, payload => {
-          const title = payload.notification?.title || "Girdhara Natural";
-          pushStatus.textContent = title + (payload.notification?.body ? " — " + payload.notification.body : "");
-        });
-      } catch (err) {
-        console.error("Push setup:", err);
-        pushStatus.textContent = err.message || "સેટઅપ થઈ શક્યું નથી. ફરી પ્રયાસ કરો.";
-      } finally {
-        pushButton.disabled = false;
-      }
-    });
-    if (Notification.permission === "granted") {
-      pushButton.textContent = "🔔 સૂચનાઓ ચાલુ / ફરી નોંધણી";
-    }
-  } else if (pushButton) {
-    pushButton.hidden = true;
-  }
 
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function loadCollection(name, target, type) {
