@@ -1,0 +1,95 @@
+{
+  "lastUpdated": "2026-12-26",
+  "products": [
+    {
+      "id": "farm-sprayer",
+      "category": "ખેતીનાં સાધનો",
+      "name": "ખેતી માટે સ્પ્રેયર",
+      "description": "પાકમાં છંટકાવ માટે ઉપયોગી સાધન. ખરીદતા પહેલાં ક્ષમતા અને સર્વિસ તપાસો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "drip-kit",
+      "category": "ખેતીનાં સાધનો",
+      "name": "ડ્રિપ સિંચાઈ કિટ",
+      "description": "પાણી બચત અને નિયંત્રિત સિંચાઈ માટે. ખેતરના માપ પ્રમાણે યોગ્ય કિટ પસંદ કરો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "garden-tools",
+      "category": "ખેતીનાં સાધનો",
+      "name": "બાગાયત અને ખેતીનાં હેન્ડ ટૂલ્સ",
+      "description": "નાના ખેતર અને બગીચાના રોજિંદા કામ માટેનાં સાધનો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "biofertilizer",
+      "category": "બાયો અને ઓર્ગેનિક પ્રોડક્ટ્સ",
+      "name": "બાયો ફર્ટિલાઇઝર",
+      "description": "ઉત્પાદનનો ઘટક, પાક માટેનો ઉપયોગ, લેબલ અને નોંધણી ચકાસીને જ પસંદ કરો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "vermicompost",
+      "category": "બાયો અને ઓર્ગેનિક પ્રોડક્ટ્સ",
+      "name": "વર્મી કમ્પોસ્ટ",
+      "description": "ગુણવત્તા, ભેજ, પેકિંગ અને ઉત્પાદકની વિગતો તપાસો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "trichoderma",
+      "category": "બાયો અને ઓર્ગેનિક પ્રોડક્ટ્સ",
+      "name": "ટ્રાઇકોડર્મા પ્રોડક્ટ",
+      "description": "સ્ટ્રેઇન, CFU, સમાપ્તિ તારીખ અને લેબલ મુજબ ઉપયોગ તપાસો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "milking-machine",
+      "category": "ડેરી અને પશુપાલન",
+      "name": "મિલ્કિંગ મશીન",
+      "description": "પશુની સંખ્યા, ક્ષમતા, વોરંટી અને સર્વિસ સુવિધા તપાસો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "milk-can",
+      "category": "ડેરી અને પશુપાલન",
+      "name": "સ્ટેનલેસ સ્ટીલ દૂધનો કેન",
+      "description": "ફૂડ-ગ્રેડ મટિરિયલ, ક્ષમતા અને ઢાંકણની ગુણવત્તા તપાસો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    },
+    {
+      "id": "dairy-equipment",
+      "category": "ડેરી અને પશુપાલન",
+      "name": "પશુપાલન અને ડેરીનાં સાધનો",
+      "description": "દૈનિક સંભાળ અને ડેરી કામ માટે ઉપયોગી સાધનો.",
+      "image": "",
+      "price": "",
+      "affiliateUrl": "",
+      "network": "તમારો Affiliate Program"
+    }
+  ]
+}
