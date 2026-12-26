@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Girdhara Natural ખેડૂત શોપ: ખેતીનાં સાધનો, બાયો પ્રોડક્ટ્સ, ડેરી અને પશુપાલન માટે ઉપયોગી વસ્તુઓ.">
+  <link rel="canonical" href="https://girdhara.github.io/farmer-shop.html">
+  <meta name="theme-color" content="#174b36">
+  <title>ખેડૂત શોપ | Girdhara Natural – Farm & Dairy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#174b36;--green2:#236447;--cream:#faf8ef;--gold:#d5a34f;--ink:#20352b}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans Gujarati",sans-serif;line-height:1.7}
+    a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--green);color:white;padding:14px 0;box-shadow:0 3px 15px #0002}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-weight:700;font-size:18px}.brand small{display:block;color:#f3d28f;font-size:10px;letter-spacing:2px}
+    nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+    .hero{background:linear-gradient(110deg,#123d2d,#236447);color:white;padding:48px 0;text-align:center}
+    .hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 8px}.hero p{margin:0 auto;max-width:720px;color:#edf4ed}
+    main{padding:34px 0 60px}.notice{background:#fff6df;border:1px solid #ead7a8;border-radius:12px;padding:14px 16px;margin-bottom:24px;font-size:14px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+    .filters button{border:1px solid #cbd8cd;background:white;color:var(--green);padding:9px 14px;border-radius:22px;font:inherit;cursor:pointer}
+    .filters button.active{background:var(--green);color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 7px 24px #173e2a12;display:flex;flex-direction:column}
+    .photo{height:175px;background:#edf2e9;display:grid;place-items:center;font-size:54px;color:var(--green)}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .body{padding:17px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:12px;color:#647268}.body h2{font-size:19px;color:var(--green);margin:5px 0}.body p{font-size:14px;color:#5d6b61;margin:0 0 12px}
+    .price{font-weight:700;margin-top:auto;margin-bottom:10px}
+    .buy{display:block;text-align:center;background:var(--gold);color:#1c3327;border-radius:25px;padding:10px 14px;font-weight:700}
+    .buy.disabled{background:#e8ece7;color:#66736a;cursor:default}
+    .empty{background:white;padding:24px;border-radius:12px;text-align:center;grid-column:1/-1}
+    .disclosure{font-size:12px;color:#66736a;margin-top:20px}
+    footer{background:#123d2d;color:#e9f0e9;padding:24px 0;text-align:center;font-size:14px}footer a{color:#f3d28f}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="index.html">Girdhara Natural – Farm & Dairy<small>NATURE • FARM • DAIRY</small></a>
+  <nav><a href="index.html">હોમ</a><a href="index.html#about">અમારા વિશે</a><a href="articles.html">ખેતી લેખો</a><a href="index.html#contact">સંપર્ક</a></nav>
+</div></header>
+<section class="hero"><div class="wrap"><h1>🌾 ખેડૂત શોપ</h1><p>ખેતી, બાયો પ્રોડક્ટ્સ, ડેરી અને પશુપાલન માટે ઉપયોગી વસ્તુઓ — પસંદગી કરો અને પ્રોડક્ટની વિગતો જુઓ.</p></div></section>
+<main class="wrap">
+  <div class="notice"><strong>Affiliate Disclosure:</strong> આ પેજ પર કેટલીક ખરીદી લિંક્સ Affiliate હોઈ શકે છે. આવી લિંકથી ખરીદી થાય તો અમને કમિશન મળી શકે છે; તમને વધારાનો ખર્ચ થતો નથી. અમે પ્રોડક્ટની ગુણવત્તા અથવા પરિણામની ગેરંટી આપતા નથી — ખરીદી પહેલાં વેચનારની વિગતો, લેબલ, વોરંટી અને શરતો તપાસો.</div>
+  <div class="filters" id="filters" aria-label="પ્રોડક્ટ કેટેગરી"></div>
+  <div class="grid" id="products"><div class="empty">પ્રોડક્ટ્સ લોડ થઈ રહ્યા છે...</div></div>
+  <p class="disclosure" id="amazonDisclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="disclosure">નોંધ: પ્રોડક્ટની કિંમત અને ઉપલબ્ધતા વેચનારની વેબસાઇટ પર બદલાઈ શકે છે. બાયો ફર્ટિલાઇઝર અથવા કૃષિ ઇનપુટ ખરીદતાં પહેલાં લાઇસન્સ, લેબલ, ઘટકો અને પાક માટેની ભલામણ તપાસો.</p>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Girdhara Natural – Farm & Dairy · <a href="index.html">મુખ્ય વેબસાઇટ</a> · <a href="privacy-policy.html">Privacy Policy</a></div></footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const categories = ["બધા પ્રોડક્ટ્સ","ખેતીનાં સાધનો","બાયો અને ઓર્ગેનિક પ્રોડક્ટ્સ","ડેરી અને પશુપાલન"];
+  const icons = {"ખેતીનાં સાધનો":"🚜","બાયો અને ઓર્ગેનિક પ્રોડક્ટ્સ":"🌱","ડેરી અને પશુપાલન":"🐄"};
+  let allProducts = [], activeCategory = "બધા પ્રોડક્ટ્સ";
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function renderFilters(){
+    document.getElementById("filters").innerHTML = categories.map(c => '<button type="button" class="'+(c===activeCategory?'active':'')+'" data-category="'+safe(c)+'">'+safe(c)+'</button>').join("");
+    document.querySelectorAll("[data-category]").forEach(b => b.addEventListener("click", () => {activeCategory=b.dataset.category;renderFilters();renderProducts();}));
+  }
+  function renderProducts(){
+    const shown = activeCategory==="બધા પ્રોડક્ટ્સ" ? allProducts : allProducts.filter(p=>p.category===activeCategory);
+    const html = shown.map(p => {
+      const url = String(p.affiliateUrl || "").trim();
+      const valid = /^https:\/\//i.test(url) && !/YOUR_|ADD_AFFILIATE|example\.com/i.test(url);
+      const picture = p.image && /^https:\/\//i.test(p.image) ? '<img loading="lazy" src="'+safe(p.image)+'" alt="'+safe(p.name)+'">' : (icons[p.category] || "🛒");
+      const price = p.price ? '<div class="price">'+safe(p.price)+'</div>' : '<div class="price"></div>';
+      const action = valid ? '<a class="buy" href="'+safe(url)+'" target="_blank" rel="sponsored nofollow noopener">ખરીદી માટે જુઓ ↗</a>' : '<span class="buy disabled">લિંક ટૂંક સમયમાં ઉમેરાશે</span>';
+      return '<article class="card"><div class="photo">'+picture+'</div><div class="body"><span class="tag">'+safe(p.category)+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.description)+'</p>'+price+action+'</div></article>';
+    }).join("");
+    document.getElementById("products").innerHTML = html || '<div class="empty">આ કેટેગરીમાં હાલમાં પ્રોડક્ટ નથી.</div>';
+  }
+  fetch("shop-products.json").then(r=>{if(!r.ok) throw new Error("catalog unavailable");return r.json();}).then(data=>{
+    allProducts = Array.isArray(data.products) ? data.products : [];
+    if(allProducts.some(p=>String(p.network||"").toLowerCase().includes("amazon"))) document.getElementById("amazonDisclosure").hidden=false;
+    renderFilters();renderProducts();
+  }).catch(err=>{console.error(err);document.getElementById("products").innerHTML='<div class="empty">હાલમાં પ્રોડક્ટ્સ લોડ થઈ શકતા નથી. કૃપા કરીને થોડા સમય પછી ફરી પ્રયાસ કરો.</div>';});
+</script>
+</body>
+</html>
