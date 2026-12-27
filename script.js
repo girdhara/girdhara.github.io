@@ -119,8 +119,8 @@ function setupCheckout() {
     const address = $("customer-address")?.value.trim() || "";
     if (!cart.length) { alert("તમારો કાર્ટ ખાલી છે."); return; }
     if (!name || !phone) { alert("કૃપા કરીને નામ અને મોબાઇલ નંબર લખો."); return; }
-    const phoneDigits = phone.replace(/\\D/g, "");
-    if (!/^[6-9]\\d{9}$/.test(phoneDigits)) {
+    const phoneDigits = phone.split("").filter((ch) => ch >= "0" && ch <= "9").join("");
+    if (phoneDigits.length !== 10 || phoneDigits[0] < "6" || phoneDigits[0] > "9") {
       alert("કૃપા કરીને માન્ય 10 અંકનો ભારતીય મોબાઇલ નંબર લખો.");
       $("customer-phone")?.focus();
       return;
