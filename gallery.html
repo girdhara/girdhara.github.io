@@ -17,4 +17,5 @@ try{
  const items=snap.docs.map(d=>d.data()).filter(d=>d.imageUrl);
  el.innerHTML=items.length?items.map(d=>`<figure><img loading="lazy" src="${safe(d.imageUrl)}" alt="${safe(d.caption||"Girdhara Farm gallery")}"><figcaption>${safe(d.caption||"ગિરધારા ફાર્મ & ડેરી")}</figcaption></figure>`).join(""):'<p class="empty">હજુ ગેલેરીમાં ફોટા ઉમેરાયા નથી.</p>';
 }catch(e){console.error(e);el.innerHTML='<p class="empty">ગેલેરી લોડ થઈ શકી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.</p>';}
-</script></body></html>
+</script>  <script src="consent.js" defer></script>
+</body></html>
