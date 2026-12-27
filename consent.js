@@ -16,21 +16,24 @@
     s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ID);
     document.head.appendChild(s);
   }
-  function close(){const b=document.getElementById("girdhara-cookie-banner");if(b)b.remove()}
+  let settingsButton=null;
+  function close(){const b=document.getElementById("girdhara-cookie-banner");if(b)b.remove();if(settingsButton)settingsButton.hidden=false}
+  function setConsent(allowed){save(allowed?"accepted":"rejected");if(typeof window.gtag==="function")window.gtag("consent","update",{analytics_storage:allowed?"granted":"denied"});if(allowed)loadAnalytics()}
   function show(){
     close();
+    if(settingsButton)settingsButton.hidden=true;
     const b=document.createElement("section");b.id="girdhara-cookie-banner";
     b.setAttribute("role","dialog");b.setAttribute("aria-label","Cookie preferences");
     b.innerHTML='<div><strong>કૂકી પસંદગી / Cookie choices</strong><p>આ વેબસાઇટ પસંદગી યાદ રાખવા local storage વાપરે છે. તમે મંજૂરી આપો ત્યારે જ Google Analytics શરૂ થશે. તમે પસંદગી પછી બદલી શકો છો.</p></div><div class="girdhara-cookie-actions"><button type="button" data-choice="yes">મંજૂરી આપો / Accept</button><button type="button" data-choice="no">ના / Reject</button></div>';
     document.body.appendChild(b);
-    b.querySelector('[data-choice="yes"]').addEventListener("click",()=>{save("accepted");loadAnalytics();close()});
-    b.querySelector('[data-choice="no"]').addEventListener("click",()=>{save("rejected");close()});
+    b.querySelector('[data-choice="yes"]').addEventListener("click",()=>{setConsent(true);close()});
+    b.querySelector('[data-choice="no"]').addEventListener("click",()=>{setConsent(false);close()});
   }
-  const settings=document.createElement("button");
-  settings.id="girdhara-cookie-settings";settings.type="button";
-  settings.textContent="Cookie Settings";settings.addEventListener("click",show);
+  settingsButton=document.createElement("button");
+  settingsButton.id="girdhara-cookie-settings";settingsButton.type="button";
+  settingsButton.textContent="Cookie Settings";settingsButton.addEventListener("click",show);
   document.addEventListener("DOMContentLoaded",()=>{
-    document.body.appendChild(settings);
+    document.body.appendChild(settingsButton);
     if(choice()==="accepted")loadAnalytics();
     else if(!choice())show();
   });
