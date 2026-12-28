@@ -118,6 +118,26 @@
     .admin-link{font-size:12px;opacity:.7;margin-left:8px}
     @media(max-width:760px){.nav{padding:10px 0;align-items:flex-start;flex-direction:column}.brand-logo{width:58px;height:58px;flex-basis:58px}.brand{font-size:17px}nav{gap:12px}.hero{padding:72px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.photo-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr}}
     @media(max-width:480px){.photo-grid,.product-grid{grid-template-columns:1fr}.photo img{height:220px}}
+
+    /* Additional safeguards for narrow phone screens. */
+    @media(max-width:760px){
+      header .wrap.nav{width:92%;min-width:0;gap:10px}
+      header .wrap.nav>nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 14px;font-size:13px}
+      .brand{max-width:100%;min-width:0}
+      .brand-name{overflow-wrap:anywhere}
+      .hero h1{font-size:clamp(30px,8vw,42px)}
+      .hero p{font-size:16px}
+      .about-panel,.contact-card{padding:20px}
+      .contact-grid{min-width:0}
+    }
+    @media(max-width:420px){
+      header .wrap.nav>nav{font-size:12px;gap:7px 11px}
+      .brand-logo{width:50px;height:50px;flex-basis:50px}
+      section{padding:48px 0}
+      .hero{padding:58px 0}
+      .hero h1{font-size:30px}
+      .hero p{font-size:15px}
+    }
   </style>
 </head>
 <body>
